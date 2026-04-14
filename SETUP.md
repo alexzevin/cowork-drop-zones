@@ -56,6 +56,8 @@ See `SKILL-TEMPLATE.md` for a starting structure. The `[CUSTOMIZE THIS]` markers
 
 Once connected, Cowork can read and write files in your folder. The scheduled job runs automatically at the interval you set.
 
+After registering the scheduled task, click "Run Now" once in the Cowork sidebar. This pre-approves all the tools your SKILL.md uses (file access, Slack notifications, browser automation, etc.) before the job runs unattended. Future automated runs will reuse those approvals without prompting.
+
 ---
 
 ## Initializing state.json
@@ -75,6 +77,12 @@ SKILL.md defines what keys the job writes to state.json and what they mean. A co
 ```
 
 Initialize it to whatever empty state makes sense for your SKILL.md.
+
+---
+
+## Notification setup (optional)
+
+If your drop zone will send notifications to Slack or another chat system, decide on the target channel before writing SKILL.md. You'll need the channel ID and any required authentication (usually a Cowork connector that's already set up). Make note of the channel ID; you'll reference it in your SKILL.md's notification code block using a `[CUSTOMIZE THIS]` marker so it's easy to adjust later. Notifications are optional, but if you decide to include them, this setup step prevents you from having to debug the notification code during testing.
 
 ---
 

@@ -39,6 +39,18 @@ The scheduled task is connected to this folder in Cowork. SKILL.md is the only s
 
 ---
 
+## Notifications
+
+Most drop zones benefit from sending a plain-text summary to a chat channel (Slack, Discord, or similar) when a run produces a meaningful result. The notification is optional, but it's a useful pattern: you drop files and walk away, then get a message when there's something to act on. Silent success is confusing; silent failure is dangerous.
+
+The notification architecture has two parts. End-of-run summaries capture what the job processed: which files were handled, what output was generated, any skipped items. These are plain-text messages, batched once per run, sent only when there's something to report. They're non-blocking: if the notification fails, the job continues.
+
+Separate from those end-of-run summaries is a critical-alert layer for P0 and P1 issues: security threats, data loss, state corruption, or any failure that breaks the job. These fire immediately when detected, before the job exits. They get priority visibility in your chat channel.
+
+See SETUP.md for how to configure your notification channel, and SKILL-TEMPLATE.md for the code patterns.
+
+---
+
 ## Security note
 
 Security is a first-class concern when building automated jobs that run on a schedule and touch files on your machine. Plan your security posture before you write SKILL.md — what the job is allowed to read, what it's allowed to write, what constitutes a valid input file, and what should cause an abort. It's much harder to retrofit these guardrails after the fact. The implementation details of any security hardening you add are best left undocumented in public-facing files.
