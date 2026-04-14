@@ -58,6 +58,20 @@ Shorter intervals aren't always better. Every run has overhead: reading state, s
 
 ---
 
+## Why notifications matter
+
+Scheduled jobs run unattended. You don't watch them run. This creates a visibility problem: when a job completes silently, you have no idea whether it succeeded or failed, whether it found anything to process, or whether something went wrong halfway through.
+
+End-of-run summaries solve the first part. A plain-text notification tells you what the job processed, which files were handled, and what the next steps are. This turns a silent background process into something you stay informed about. You don't have to check the logs or the Output folder; the message comes to you.
+
+The second part is alerting on critical failures. If the job detects data loss, state corruption, or any situation where it can't continue, that's a P0 or P1 alert. These fire immediately, before the job exits, so you can respond fast. The alert includes severity, what went wrong, and what to do next. Unlike end-of-run summaries, critical alerts are always sent.
+
+Both notification types are wrapped in try/except. A Slack failure, a network timeout, or a rate limit must never abort the job or corrupt the run. The job sends what it can, logs any notification failures, and continues.
+
+The notification pattern also influences SKILL.md design: you specify which conditions warrant a message, what goes in the body (what details the user needs), and what should never appear (file contents, personal data, raw input text). This forces you to think about what matters and what doesn't, which leads to cleaner, more focused processing logic.
+
+---
+
 ## Why this is documented as a pattern, not a product
 
 Every drop zone is different. The processing logic, the file types, the Output format, the state schema, the skip conditions — all of it depends on what you're actually building. A generic product would either be too rigid (forcing you to work around its structure) or too abstract (giving you nothing concrete to build on).
